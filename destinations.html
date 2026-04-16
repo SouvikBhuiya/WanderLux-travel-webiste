@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations — WanderLux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark"><span>W</span></div>
+        <span class="logo-text">Wander<em>Lux</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="destinations.html" class="active">Destinations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="blog.html" class="active">Journal</a>
+        <a href="contact.html" class="nav-cta">Book a Trip</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow animate-fade-up">Explore the World</span>
+    <h1 class="animate-fade-up delay-1">Our Curated <br>Destinations</h1>
+    <p class="animate-fade-up delay-2">From ancient civilisations to pristine natural wonders — browse 120+ destinations handpicked by our travel experts.</p>
+  </div>
+</section>
+
+<!-- DESTINATIONS LIST -->
+<section class="section">
+  <div class="container">
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterDest(this,'all')">All Regions</button>
+      <button class="filter-btn" onclick="filterDest(this,'europe')">🏛 Europe</button>
+      <button class="filter-btn" onclick="filterDest(this,'asia')">🏮 Asia</button>
+      <button class="filter-btn" onclick="filterDest(this,'ocean')">🏝 Islands</button>
+      <button class="filter-btn" onclick="filterDest(this,'africa')">🦁 Africa</button>
+      <button class="filter-btn" onclick="filterDest(this,'americas')">🌎 Americas</button>
+    </div>
+
+    <div class="destinations-grid" id="dest-grid">
+
+      <div class="dest-card" data-region="europe">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
+          <span class="dest-card-badge">Most Popular</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">Western Europe</div>
+          <div class="dest-card-title">Paris, France</div>
+          <div class="dest-card-desc">The Eiffel Tower, world-class museums, Michelin-starred dining, and timeless romance.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£899</span></div>
+            <div class="dest-rating">★ 4.9</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="ocean">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives">
+          <span class="dest-card-badge">Luxury</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">Indian Ocean</div>
+          <div class="dest-card-title">Maldives</div>
+          <div class="dest-card-desc">Overwater villas, turquoise lagoons, world-renowned coral reefs and infinite serenity.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£2,499</span></div>
+            <div class="dest-rating">★ 5.0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="asia">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=600&q=80" alt="Kerala">
+          <span class="dest-card-badge">Cultural</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">South Asia</div>
+          <div class="dest-card-title">Kerala, India</div>
+          <div class="dest-card-desc">Backwaters, spice plantations, Kathakali dance, and ancient Ayurvedic healing traditions.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£749</span></div>
+            <div class="dest-rating">★ 4.8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="asia">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Tokyo">
+          <span class="dest-card-badge">Urban</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">East Asia</div>
+          <div class="dest-card-title">Tokyo, Japan</div>
+          <div class="dest-card-desc">Where tradition meets futurism: ancient temples, anime districts, ramen, and cherry blossom.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£1,299</span></div>
+            <div class="dest-rating">★ 4.9</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="africa">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80" alt="Serengeti">
+          <span class="dest-card-badge">Wildlife</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">East Africa</div>
+          <div class="dest-card-title">Serengeti, Tanzania</div>
+          <div class="dest-card-desc">Witness the Great Migration across endless golden savannah — a once-in-a-lifetime spectacle.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£3,299</span></div>
+            <div class="dest-rating">★ 4.9</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="americas">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1478719059408-592965723cbc?w=600&q=80" alt="Machu Picchu">
+          <span class="dest-card-badge">Adventure</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">South America</div>
+          <div class="dest-card-title">Machu Picchu, Peru</div>
+          <div class="dest-card-desc">Explore the lost Inca citadel shrouded in mist high in the Andes mountains of Peru.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£1,899</span></div>
+            <div class="dest-rating">★ 4.8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="europe">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=80" alt="Amalfi Coast">
+          <span class="dest-card-badge">Scenic</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">Southern Europe</div>
+          <div class="dest-card-title">Amalfi Coast, Italy</div>
+          <div class="dest-card-desc">Pastel cliffside villages, sparkling Mediterranean water, fresh seafood and finest Italian wines.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£1,149</span></div>
+            <div class="dest-rating">★ 4.9</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="ocean">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=600&q=80" alt="Bali">
+          <span class="dest-card-badge">Wellness</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">Southeast Asia</div>
+          <div class="dest-card-title">Bali, Indonesia</div>
+          <div class="dest-card-desc">Emerald rice terraces, sacred temples, vibrant arts scene, surf culture and yoga retreats.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£999</span></div>
+            <div class="dest-rating">★ 4.7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card" data-region="americas">
+        <div class="dest-card-img">
+          <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=600&q=80" alt="New York">
+          <span class="dest-card-badge">Urban</span>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-region">North America</div>
+          <div class="dest-card-title">New York, USA</div>
+          <div class="dest-card-desc">The city that never sleeps: Broadway shows, Central Park, iconic skylines, and incredible food.</div>
+          <div class="dest-card-footer">
+            <div class="dest-price"><span class="from">From</span><span class="amount">£1,099</span></div>
+            <div class="dest-rating">★ 4.8</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Can't Find Your Dream Destination?</h2>
+    <p>Our travel consultants specialise in bespoke itineraries. Tell us where you want to go — we'll make it happen.</p>
+    <a href="contact.html" class="btn btn-gold btn-lg">Speak to an Expert</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Wander<em>Lux</em></span>
+        <p>Crafting extraordinary journeys for over a decade. Your adventure starts here.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="destinations.html">All Destinations</a></li>
+          <li><a href="#">Europe</a></li>
+          <li><a href="#">Asia</a></li>
+          <li><a href="#">Americas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Travel Insurance</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WanderLux Travel Ltd. All rights reserved.</span>
+      <span>Images: Unsplash (Royalty Free)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+
+  function filterDest(btn, region) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.dest-card').forEach(card => {
+      const show = region === 'all' || card.dataset.region === region;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

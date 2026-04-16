@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — WanderLux</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6,17,31,0.95);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px; right: 32px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      background: rgba(0,0,0,0.4);
+      padding: 8px 20px;
+      border-radius: 100px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark"><span>W</span></div>
+        <span class="logo-text">Wander<em>Lux</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="blog.html" class="active">Journal</a>
+        <a href="contact.html" class="nav-cta">Book a Trip</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow animate-fade-up">Visual Journey</span>
+    <h1 class="animate-fade-up delay-1">A World Through <br>Our Lens</h1>
+    <p class="animate-fade-up delay-2">A curated collection of breathtaking moments captured across our most-loved destinations around the globe.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar" style="margin-bottom: 40px;">
+      <button class="filter-btn active">All Photos</button>
+      <button class="filter-btn">Landscapes</button>
+      <button class="filter-btn">Cities</button>
+      <button class="filter-btn">Culture</button>
+      <button class="filter-btn">Wildlife</button>
+      <button class="filter-btn">Food</button>
+    </div>
+
+    <div class="gallery-masonry">
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=90','Swiss Alps at Dawn')">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Swiss Alps">
+        <div class="gallery-overlay"><span>Swiss Alps at Dawn</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=90','Paris at Golden Hour')">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&q=80" alt="Paris">
+        <div class="gallery-overlay"><span>Paris at Golden Hour</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1200&q=90','Tokyo Neon Nights')">
+        <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=80" alt="Tokyo">
+        <div class="gallery-overlay"><span>Tokyo Neon Nights</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=90','Maldives Overwater Villa')">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives">
+        <div class="gallery-overlay"><span>Maldives Overwater Villa</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1200&q=90','Serengeti Sunset')">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=500&q=80" alt="Serengeti">
+        <div class="gallery-overlay"><span>Serengeti Sunset</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=1200&q=90','Kerala Backwaters')">
+        <img src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=500&q=80" alt="Kerala">
+        <div class="gallery-overlay"><span>Kerala Backwaters</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&q=90','Amalfi Cliffside')">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=500&q=80" alt="Amalfi">
+        <div class="gallery-overlay"><span>Amalfi Cliffside</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1478719059408-592965723cbc?w=1200&q=90','Machu Picchu Dawn')">
+        <img src="https://images.unsplash.com/photo-1478719059408-592965723cbc?w=500&q=80" alt="Machu Picchu">
+        <div class="gallery-overlay"><span>Machu Picchu Dawn</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=1200&q=90','Bali Rice Terraces')">
+        <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=500&q=80" alt="Bali">
+        <div class="gallery-overlay"><span>Bali Rice Terraces</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1200&q=90','New York Skyline')">
+        <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=500&q=80" alt="New York">
+        <div class="gallery-overlay"><span>New York Skyline</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=90','Iceland Aurora')">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&q=80" alt="Iceland">
+        <div class="gallery-overlay"><span>Iceland Northern Lights</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1549877452-9c387954fbc2?w=1200&q=90','Santorini Sunset')">
+        <img src="https://images.unsplash.com/photo-1549877452-9c387954fbc2?w=500&q=80" alt="Santorini">
+        <div class="gallery-overlay"><span>Santorini Blue Domes</span></div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; margin-top:48px; color: var(--gray); font-size:0.82rem;">
+      All images sourced from Unsplash — royalty-free photography platform.
+    </p>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Inspired by What You See?</h2>
+    <p>These are real destinations we visit every year. Let us take you there.</p>
+    <a href="contact.html" class="btn btn-gold btn-lg">Book Your Adventure</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Wander<em>Lux</em></span>
+        <p>Crafting extraordinary journeys for over a decade. Your adventure starts here.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="destinations.html">All Destinations</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WanderLux Travel Ltd. All rights reserved.</span>
+      <span>Images: Unsplash (Royalty Free)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+
+  function openLightbox(src, caption) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-caption').textContent = caption;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>

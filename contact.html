@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Book — WanderLux</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .success-msg {
+      display: none;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark"><span>W</span></div>
+        <span class="logo-text">Wander<em>Lux</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active nav-cta">Book a Trip</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow animate-fade-up">Get in Touch</span>
+    <h1 class="animate-fade-up delay-1">Let's Plan Your <br>Perfect Journey</h1>
+    <p class="animate-fade-up delay-2">Talk to one of our travel experts. We'll listen, advise, and craft an experience that exceeds every expectation.</p>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Info Side -->
+      <div class="contact-info">
+        <span class="eyebrow">How to Reach Us</span>
+        <h3>We'd Love to Hear From You</h3>
+        <p>Whether you're planning a honeymoon, a solo adventure, or a family holiday, our team is ready to help make it unforgettable.</p>
+
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="method-icon">📞</div>
+            <div class="method-details">
+              <div class="label">Phone</div>
+              <div class="value">+44 (0)20 7946 0123</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="method-icon">✉️</div>
+            <div class="method-details">
+              <div class="label">Email</div>
+              <div class="value">hello@wanderlux.co.uk</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="method-icon">📍</div>
+            <div class="method-details">
+              <div class="label">Office</div>
+              <div class="value">14 Mayfair Lane, London, W1K 3JE</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="method-icon">🕐</div>
+            <div class="method-details">
+              <div class="label">Opening Hours</div>
+              <div class="value">Mon–Fri 9am–6pm, Sat 10am–3pm</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust badge -->
+        <div style="background: var(--off-white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px;">
+          <div style="font-family: var(--font-display); font-weight:600; color: var(--navy); margin-bottom:10px;">Why book with WanderLux?</div>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+            <li style="font-size:0.9rem; color: var(--dark-gray); display:flex; gap:10px; align-items:flex-start;">
+              <span style="color:var(--gold); font-weight:700;">✓</span> No booking fees — transparent pricing always
+            </li>
+            <li style="font-size:0.9rem; color: var(--dark-gray); display:flex; gap:10px; align-items:flex-start;">
+              <span style="color:var(--gold); font-weight:700;">✓</span> ATOL & ABTA protected for total security
+            </li>
+            <li style="font-size:0.9rem; color: var(--dark-gray); display:flex; gap:10px; align-items:flex-start;">
+              <span style="color:var(--gold); font-weight:700;">✓</span> Free consultation with a dedicated specialist
+            </li>
+            <li style="font-size:0.9rem; color: var(--dark-gray); display:flex; gap:10px; align-items:flex-start;">
+              <span style="color:var(--gold); font-weight:700;">✓</span> 24/7 emergency support while you travel
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="contact-form-wrap animate-fade-up delay-2">
+        <div class="form-title">Send Us an Enquiry</div>
+        <div class="form-subtitle">We typically respond within 2 hours during business hours.</div>
+
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="first_name" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="last_name" placeholder="Smith" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+44 7700 000000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Preferred Destination(s) *</label>
+            <select id="destination" name="destination" required>
+              <option value="">— Select a destination —</option>
+              <option>Paris, France</option>
+              <option>Maldives</option>
+              <option>Kerala, India</option>
+              <option>Tokyo, Japan</option>
+              <option>Serengeti, Tanzania</option>
+              <option>Amalfi Coast, Italy</option>
+              <option>Bali, Indonesia</option>
+              <option>Machu Picchu, Peru</option>
+              <option>New York, USA</option>
+              <option>Other / Not Sure Yet</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="travel_date">Intended Travel Date</label>
+              <input type="date" id="travel_date" name="travel_date">
+            </div>
+            <div class="form-group">
+              <label for="travellers">Number of Travellers *</label>
+              <select id="travellers" name="travellers" required>
+                <option value="">Select</option>
+                <option>1 (Solo)</option>
+                <option>2 (Couple)</option>
+                <option>3–4</option>
+                <option>5–8</option>
+                <option>9+ (Group)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Approximate Budget (Per Person)</label>
+            <select id="budget" name="budget">
+              <option value="">No Preference</option>
+              <option>Under £500</option>
+              <option>£500 – £1,000</option>
+              <option>£1,000 – £2,500</option>
+              <option>£2,500 – £5,000</option>
+              <option>£5,000+</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell Us About Your Dream Trip *</label>
+            <textarea id="message" name="message" placeholder="Tell us what kind of experience you're looking for — beaches, culture, adventure, relaxation? Any special occasions like a honeymoon or anniversary? The more you share, the better we can help!" required></textarea>
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:flex-start; gap:12px;">
+            <input type="checkbox" id="consent" name="consent" required style="width:auto; margin-top:3px; accent-color: var(--navy);">
+            <label for="consent" style="font-size:0.82rem; color: var(--gray); text-transform:none; letter-spacing:0; font-weight:400;">
+              I agree to WanderLux processing my data to respond to this enquiry. I can opt out at any time. See our <a href="#" style="color:var(--navy); text-decoration:underline;">Privacy Policy</a>.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%; justify-content:center;">
+            Send My Enquiry →
+          </button>
+
+          <div class="success-msg" id="success-msg">
+            ✅ Thank you! We've received your enquiry and will be in touch within 2 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="section-sm" style="background: var(--off-white); border-top: 1px solid var(--border);">
+  <div class="container" style="text-align:center;">
+    <span class="eyebrow">Visit Our Office</span>
+    <h3 style="margin-bottom:32px;">14 Mayfair Lane, London, W1K 3JE</h3>
+    <div style="border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border); box-shadow: var(--shadow-md); height:320px; background: var(--light); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; color: var(--gray);">
+        <div style="font-size:3rem; margin-bottom:12px;">📍</div>
+        <p style="font-size:1rem; font-weight:500; color: var(--navy);">WanderLux London Office</p>
+        <p style="font-size:0.9rem;">14 Mayfair Lane, London, W1K 3JE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Wander<em>Lux</em></span>
+        <p>Crafting extraordinary journeys for over a decade. Your adventure starts here.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="destinations.html">All Destinations</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WanderLux Travel Ltd. All rights reserved.</span>
+      <span>Images: Unsplash (Royalty Free)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('success-msg').style.display = 'block';
+      btn.textContent = '✓ Enquiry Sent!';
+      btn.style.background = '#2d7d46';
+      e.target.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 1200);
+  }
+</script>
+</body>
+</html>
